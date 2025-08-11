@@ -1,0 +1,32 @@
+[package]
+name = "forward-server"
+version = "0.1.0"
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+tun = { version = "0.8", features = ["async"] }
+log = { workspace = true }
+env_logger = { workspace = true }
+tokio = { workspace = true, features = [
+    "macros",
+    "rt",
+    "rt-multi-thread",
+    "net",
+    "signal",
+] }
+clap = { workspace = true, features = ["derive"] }
+anyhow = { workspace = true, default-features = true }
+bytes = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+s2n-tls = { workspace = true }
+s2n-quic = { workspace = true }
+kanal = { workspace = true }
+iptables = "0.5.3"
+
+
+[profile.release]
+lto = true
+opt-level = 'z'
+codegen-units = 1
